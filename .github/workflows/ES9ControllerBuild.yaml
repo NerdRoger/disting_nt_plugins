@@ -1,0 +1,24 @@
+name: ES-9 Controller Build
+
+on:
+  push:
+    tags:
+      - 'es9-controller/v*'
+  workflow_dispatch:
+
+jobs:
+  call_build_workflow:
+    name: Call Base Plugin Build Workflow
+    permissions:
+      contents: write
+      packages: write
+      id-token: write
+
+    uses: ./.github/workflows/BasePluginBuild.yaml
+
+    with:
+      plugin_name: ES-9 Controller
+      artifact_file: es9Controller.o
+      artifact_base_name: es9Controller
+      source_path: /src/ES9Controller
+      tag_ref: ${{ github.ref }}
